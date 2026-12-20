@@ -1,0 +1,64 @@
+{
+  "build_canonical_character_map": {
+    "analysis": {
+      "叶玄机": "叶玄机: gender: female, age: early 20s, slim young woman, oval face, soft jaw, black hair pinned up, dark almond eyes, wearing teal cross-collar robe, copper crescent pendant, expression: calm composed",
+      "掌柜": "掌柜: a bald shopkeeper, dark green jacket, narrow eyes"
+    },
+    "characters": {
+      "叶玄机": "叶玄机: young woman, slim, wearing teal robe",
+      "掌柜": "掌柜: bald shopkeeper, dark green jacket"
+    },
+    "empty": {}
+  },
+  "build_global_character_desc": {
+    "analysis": "叶玄机: slim young woman, oval face, soft jaw, black hair pinned up, dark almond eyes, wearing teal cross-collar robe, copper crescent pendant\n掌柜: bald middle-aged man, round face, bald, narrow eyes\n: no name should be skipped",
+    "characters_only": "叶玄机: young woman, slim, wearing teal robe\n掌柜: bald shopkeeper, dark green jacket",
+    "empty": ""
+  },
+  "build_scene_character_desc": {
+    "analysis_match": "叶玄机: slim young woman, oval face, soft jaw, black hair pinned up, dark almond eyes, wearing teal cross-collar robe, copper crescent pendant",
+    "characters_match": "叶玄机: young woman, slim, wearing teal robe\n掌柜: bald shopkeeper, dark green jacket",
+    "colon_names": "叶玄机: slim young woman, oval face, soft jaw, black hair pinned up, dark almond eyes, wearing teal cross-collar robe, copper crescent pendant\n掌柜: bald middle-aged man, round face, bald, narrow eyes",
+    "comma_no_match": "叶玄机,掌柜",
+    "fallback_global": "叶玄机: slim young woman, oval face, soft jaw, black hair pinned up, dark almond eyes, wearing teal cross-collar robe, copper crescent pendant\n掌柜: bald middle-aged man, round face, bald, narrow eyes\n: no name should be skipped",
+    "fallback_scene_text": "随便写"
+  },
+  "extract_char_english_from_scene_chars": {
+    "empty": [],
+    "no_bracket": [],
+    "single": [
+      "almond shaped eyes, large round doe eyes"
+    ],
+    "two_brackets": [
+      "almond shaped eyes, large round doe eyes, traditional chinese qipao dress, figure-hugging cheongsam"
+    ],
+    "two_items": [
+      "almond shaped eyes, large round doe eyes",
+      "traditional chinese qipao dress, figure-hugging cheongsam"
+    ],
+    "unknown_word": []
+  },
+  "format_canonical_characters": {
+    "empty": "（无角色权威视觉卡）",
+    "no_scene": "角色权威视觉卡（跨镜必须逐字复用，优先级最高，可覆盖上一镜连续性提示）：\n叶玄机: female, dark almond eyes\n掌柜: bald shopkeeper, dark green jacket",
+    "scene_blank_blob": "（本镜未匹配角色权威视觉卡）",
+    "scene_match": "角色权威视觉卡（跨镜必须逐字复用，优先级最高，可覆盖上一镜连续性提示）：\n叶玄机: female, dark almond eyes",
+    "scene_no_match": "（本镜未匹配角色权威视觉卡）"
+  },
+  "get_character_clothing_desc": {
+    "analysis_clothing": "wearing teal cross-collar robe",
+    "empty_job": "",
+    "empty_scene": "",
+    "fallback_clothing": "wearing teal robe, wearing dark green jacket",
+    "scene_chars_fallback": "",
+    "strip_names": "wearing teal robe, wearing dark green jacket"
+  },
+  "translate_to_english_keywords": {
+    "empty": "",
+    "mixed": "dual-colored eyes almond shaped eyes, large round doe eyes test",
+    "sentence": "almond shaped eyes, large round doe eyestraditional chinese qipao dress, figure-hugging cheongsamat doorway, door frame",
+    "short": "",
+    "single": "almond shaped eyes, large round doe eyes",
+    "unknown_cn": ""
+  }
+}
