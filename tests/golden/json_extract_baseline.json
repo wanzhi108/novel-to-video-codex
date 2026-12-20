@@ -1,0 +1,131 @@
+{
+  "array": {
+    "bare_array": {
+      "ok": [
+        1,
+        2,
+        3
+      ]
+    },
+    "chinese": {
+      "ok": [
+        {
+          "台词": "起了？",
+          "角色": "叶玄机"
+        }
+      ]
+    },
+    "empty_array": {
+      "ok": []
+    },
+    "fenced": {
+      "ok": [
+        {
+          "a": 1
+        },
+        {
+          "b": 2
+        }
+      ]
+    },
+    "fenced_no_lang": {
+      "ok": [
+        {
+          "k": "v"
+        }
+      ]
+    },
+    "full": {
+      "ok": [
+        {
+          "a": 1
+        },
+        {
+          "b": 2
+        }
+      ]
+    },
+    "nested": {
+      "ok": [
+        {
+          "a": [
+            1,
+            2
+          ],
+          "b": {
+            "x": "y"
+          }
+        }
+      ]
+    },
+    "no_bracket": {
+      "error": "ValueError: 无法从文本中提取 JSON 数组，响应中未找到 '[': 完全没有数组"
+    },
+    "text_around": {
+      "ok": [
+        {
+          "a": 1
+        },
+        {
+          "b": 2
+        }
+      ]
+    },
+    "truncated_after_obj": {
+      "ok": [
+        {
+          "a": 1
+        },
+        {
+          "b": 2
+        }
+      ]
+    },
+    "truncated_mid_key": {
+      "ok": [
+        {
+          "a": 1
+        }
+      ]
+    }
+  },
+  "object": {
+    "chinese": {
+      "ok": {
+        "角色": "叶玄机"
+      }
+    },
+    "empty_obj": {
+      "ok": {}
+    },
+    "fenced": {
+      "ok": {
+        "a": 1
+      }
+    },
+    "full": {
+      "ok": {
+        "a": 1,
+        "b": 2
+      }
+    },
+    "invalid": {
+      "error": "ValueError: 无法从文本中提取 JSON 对象: no object here"
+    },
+    "nested": {
+      "ok": {
+        "a": {
+          "b": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "text_around": {
+      "ok": {
+        "a": 1
+      }
+    }
+  }
+}
