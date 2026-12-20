@@ -66,6 +66,11 @@ from app.config import MIN_SAFETENSORS_SIZE, KNOWN_MODEL_SIZES
 from app.models import GenerateRequest
 from app.models import Character, Scene, JobState
 from app.json_extract import extract_json_array, extract_json_object
+from post.subtitles import (
+    seconds_to_srt_time as _seconds_to_srt_time,
+    smart_break_text as _smart_break_text,
+    role_color as _get_role_color,
+)
 
 # v12.0: SQLite 存储引擎（替换 JSON 文件存储）
 import storage as db_storage
@@ -8767,13 +8772,6 @@ async def _apply_visual_fx(video_path: str, scene) -> str:
     return result
 
 
-def _seconds_to_srt_time(seconds: float) -> str:
-    """将秒数转为 SRT 时间格式 HH:MM:SS,mmm"""
-    h = int(seconds // 3600)
-    m = int((seconds % 3600) // 60)
-    s = int(seconds % 60)
-    ms = int((seconds % 1) * 1000)
-    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
 async def apply_color_grading(video_path: str, output_path: str, style: str = "cinematic") -> str:
@@ -8884,89 +8882,8 @@ async def apply_fade_transition(video_path: str, output_path: str,
     return output_path
 
 
-def _smart_break_text(text: str, max_chars_per_line: int = 18) -> str:
-    """智能分行 — 在标点符号处断行，最多2行，避免截断词语
-    
-    Args:
-        text: 原始字幕文本
-        max_chars_per_line: 每行最大字符数
-        
-    Returns:
-        ASS 格式文本（用 \\N 表示换行）
-    """
-    text = text.strip()
-    if len(text) <= max_chars_per_line:
-        return text
-    
-    # 在标点处分割（保留标点）
-    import re
-    parts = re.split(r'([，。！？；：、—…\n])', text)
-    
-    # 重新组合为不超过 max_chars_per_line 的行
-    lines = []
-    current_line = ""
-    for part in parts:
-        if not part:
-            continue
-        if part == "\n":
-            if current_line:
-                lines.append(current_line)
-                current_line = ""
-            continue
-        if len(current_line) + len(part) <= max_chars_per_line:
-            current_line += part
-        else:
-            if current_line:
-                lines.append(current_line)
-            current_line = part
-    
-    if current_line:
-        lines.append(current_line)
-    
-    # 最多2行
-    if len(lines) > 2:
-        # 合并多余的行到第二行
-        lines = [lines[0], "".join(lines[1:])]
-        if len(lines[1]) > max_chars_per_line * 2:
-            lines[1] = lines[1][:max_chars_per_line * 2 - 3] + "..."
-    
-    return "\\N".join(lines)
 
 
-def _get_role_color(speaker: str, characters: list[dict] | None = None,
-                    fallback_idx: int = 0) -> str:
-    """根据角色属性自动配色
-    
-    主角 → 金色, 反派 → 红色, 配角 → 青色, 路人 → 绿色, 旁白 → 白色
-    未知角色 → 按顺序分配池中颜色
-    """
-    if speaker in ("旁白", "narrator", ""):
-        return "&H00FFFFFF"  # 白色
-    
-    # 角色池（ASS BGR格式 &HAABBGGRR）
-    role_colors = {
-        "主角": "&H0000D7FF",   # 金色 (RGB 255,215,0)
-        "反派": "&H005050FF",   # 红色 (RGB 255,80,80)
-        "配角": "&H00FFFF80",   # 青色 (RGB 128,255,255)
-        "路人": "&H0000AA55",   # 绿色 (RGB 85,170,0)
-    }
-    fallback_pool = [
-        "&H0000D7FF", "&H00FF99FF", "&H0066CCFF",
-        "&H00FFCC33", "&H0033FF66", "&H00CC66FF",
-    ]
-    
-    # 查找角色信息
-    if characters:
-        for char in characters:
-            if char.get("name") == speaker:
-                role = char.get("role_type", "")
-                for key, color in role_colors.items():
-                    if key in role:
-                        return color
-                break
-    
-    # 未知角色按顺序分配
-    return fallback_pool[fallback_idx % len(fallback_pool)]
 
 
 async def burn_ass_subtitles(video_path: str, timings: list[dict], output_path: str,

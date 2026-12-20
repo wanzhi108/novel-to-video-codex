@@ -1,0 +1,303 @@
+{
+  "seconds_to_srt_time": [
+    {
+      "label": "zero",
+      "args": [
+        0.0
+      ],
+      "out": "00:00:00,000"
+    },
+    {
+      "label": "half",
+      "args": [
+        0.5
+      ],
+      "out": "00:00:00,500"
+    },
+    {
+      "label": "1.234",
+      "args": [
+        1.234
+      ],
+      "out": "00:00:01,234"
+    },
+    {
+      "label": "59.999",
+      "args": [
+        59.999
+      ],
+      "out": "00:00:59,999"
+    },
+    {
+      "label": "61.5",
+      "args": [
+        61.5
+      ],
+      "out": "00:01:01,500"
+    },
+    {
+      "label": "3661.25",
+      "args": [
+        3661.25
+      ],
+      "out": "01:01:01,250"
+    },
+    {
+      "label": "3600",
+      "args": [
+        3600
+      ],
+      "out": "01:00:00,000"
+    },
+    {
+      "label": "59.9999",
+      "args": [
+        59.9999
+      ],
+      "out": "00:00:59,999"
+    },
+    {
+      "label": "tiny_0.0009",
+      "args": [
+        0.0009
+      ],
+      "out": "00:00:00,000"
+    }
+  ],
+  "smart_break_text": [
+    {
+      "label": "short_default",
+      "args": [
+        "短句"
+      ],
+      "out": "短句"
+    },
+    {
+      "label": "sentence_default",
+      "args": [
+        "这是一句比较长的字幕文本，需要在标点处折行，避免截断词语。"
+      ],
+      "out": "这是一句比较长的字幕文本，\\N需要在标点处折行，避免截断词语。"
+    },
+    {
+      "label": "newline",
+      "args": [
+        "第一行\n第二行"
+      ],
+      "out": "第一行\n第二行"
+    },
+    {
+      "label": "long_no_punct",
+      "args": [
+        "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长"
+      ],
+      "out": "长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长长"
+    },
+    {
+      "label": "many_commas_long",
+      "args": [
+        "一，二，三，四，五，六，七，八，九，十，十一，十二，十三，十四，十五，十六，十七，十八，十九，二十。"
+      ],
+      "out": "一，二，三，四，五，六，七，八，九，\\N十，十一，十二，十三，十四，十五，十六，十七，十八，十九，二十。"
+    },
+    {
+      "label": "custom_8",
+      "args": [
+        "这是一句字幕文本，换行看看效果。",
+        8
+      ],
+      "out": "这是一句字幕文本\\N，换行看看效果。"
+    },
+    {
+      "label": "exact_18",
+      "args": [
+        "一二三四五六七八九十一二三四五六七八"
+      ],
+      "out": "一二三四五六七八九十一二三四五六七八"
+    },
+    {
+      "label": "nineteen",
+      "args": [
+        "一二三四五六七八九十一二三四五六七八九"
+      ],
+      "out": "一二三四五六七八九十一二三四五六七八九"
+    },
+    {
+      "label": "spaces",
+      "args": [
+        "  前面有空格，后面也有。  "
+      ],
+      "out": "前面有空格，后面也有。"
+    },
+    {
+      "label": "empty",
+      "args": [
+        ""
+      ],
+      "out": ""
+    }
+  ],
+  "role_color": [
+    {
+      "label": "narr_cn",
+      "args": [
+        "旁白",
+        null,
+        0
+      ],
+      "out": "&H00FFFFFF"
+    },
+    {
+      "label": "narrator",
+      "args": [
+        "narrator",
+        null,
+        0
+      ],
+      "out": "&H00FFFFFF"
+    },
+    {
+      "label": "empty",
+      "args": [
+        "",
+        null,
+        0
+      ],
+      "out": "&H00FFFFFF"
+    },
+    {
+      "label": "hero",
+      "args": [
+        "叶玄机",
+        [
+          {
+            "name": "叶玄机",
+            "role_type": "主角"
+          }
+        ],
+        0
+      ],
+      "out": "&H0000D7FF"
+    },
+    {
+      "label": "villain",
+      "args": [
+        "掌柜",
+        [
+          {
+            "name": "掌柜",
+            "role_type": "反派"
+          }
+        ],
+        0
+      ],
+      "out": "&H005050FF"
+    },
+    {
+      "label": "support",
+      "args": [
+        "配角甲",
+        [
+          {
+            "name": "配角甲",
+            "role_type": "配角"
+          }
+        ],
+        0
+      ],
+      "out": "&H00FFFF80"
+    },
+    {
+      "label": "passerby",
+      "args": [
+        "路人乙",
+        [
+          {
+            "name": "路人乙",
+            "role_type": "路人"
+          }
+        ],
+        0
+      ],
+      "out": "&H0000AA55"
+    },
+    {
+      "label": "hero_long_type",
+      "args": [
+        "叶玄机",
+        [
+          {
+            "name": "叶玄机",
+            "role_type": "男主角"
+          }
+        ],
+        0
+      ],
+      "out": "&H0000D7FF"
+    },
+    {
+      "label": "unknown_idx0",
+      "args": [
+        "未知",
+        [],
+        0
+      ],
+      "out": "&H0000D7FF"
+    },
+    {
+      "label": "unknown_idx1",
+      "args": [
+        "未知",
+        null,
+        1
+      ],
+      "out": "&H00FF99FF"
+    },
+    {
+      "label": "unknown_idx6",
+      "args": [
+        "未知",
+        null,
+        6
+      ],
+      "out": "&H0000D7FF"
+    },
+    {
+      "label": "unknown_idx7",
+      "args": [
+        "未知",
+        null,
+        7
+      ],
+      "out": "&H00FF99FF"
+    },
+    {
+      "label": "other_name_fallback",
+      "args": [
+        "张三",
+        [
+          {
+            "name": "李四",
+            "role_type": "主角"
+          }
+        ],
+        2
+      ],
+      "out": "&H0066CCFF"
+    },
+    {
+      "label": "role_empty_fallback",
+      "args": [
+        "叶玄机",
+        [
+          {
+            "name": "叶玄机",
+            "role_type": ""
+          }
+        ],
+        3
+      ],
+      "out": "&H00FFCC33"
+    }
+  ]
+}
