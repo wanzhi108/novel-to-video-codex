@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>墨影流光 · 连载工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#15171b;background:#f7f7f8;font:14px/1.6 "Helvetica Neue",Arial,"Microsoft YaHei",sans-serif;--blue:#002fa7;--line:#dcdfe5}
+button,textarea,input,select{font:inherit;color:inherit}button,a,select{cursor:pointer}button,select,input,textarea{background:white;border:1px solid #cdd1d8;border-radius:4px;padding:8px 11px;min-width:0}
+button:hover,a:hover{color:var(--blue);border-color:var(--blue)}button:disabled{opacity:.5;cursor:default}button.primary,.selected{color:#fff;background:var(--blue);border-color:var(--blue)}button.primary:hover{background:#092374}
+input,textarea{width:100%;margin-top:4px}textarea{display:block;resize:vertical;min-height:66px}a{color:var(--blue);text-decoration:none}
+h1,h2,h3,p{margin:0}h1{font-size:18px}h2{font-size:24px;letter-spacing:-.8px}h3{font-size:16px}small,.muted,label{color:#606774;font-size:13px}label{display:block}label input,label textarea{color:#161b22}
+header,#status,footer,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,#status,footer{padding:13px 2.2vw;background:#fff;border-bottom:1px solid var(--line)}header{gap:16px}header select{max-width:300px}header b{color:var(--blue);font-size:20px;letter-spacing:-1px}header i{font-style:normal;font-size:13px;font-weight:400;border-left:1px solid var(--line);padding-left:14px;margin-left:12px}.grow{flex:1}.row>*{min-width:0}
+#status{padding-block:8px;font-size:13px;min-height:40px;color:var(--blue);background:#f1f4fb}#status.error{color:#a62124;background:#fff1ef}#msg{overflow-wrap:anywhere}#stop{padding:3px 10px}
+main{display:grid;grid-template-columns:clamp(185px,18vw,290px) minmax(360px,1fr) clamp(288px,28vw,442px);max-width:1850px;margin:auto;min-height:calc(100vh - 115px)}
+aside,article,section{background:white;min-width:0;padding:20px 1.65vw}aside,article{border-right:1px solid var(--line)}
+aside{padding:18px 12px;background:#fafafa}aside h3{padding:0 8px 12px}.item{display:block;text-align:left;width:100%;background:none;border:0;padding:10px;overflow-wrap:anywhere}
+.item small{display:block;margin-bottom:3px}.item.on{color:var(--blue);background:#e9eefc}.item.on small{color:var(--blue)}
+.shot{display:flex;gap:8px;align-items:baseline;font-size:13px;border-bottom:1px solid var(--line);border-radius:0}.shot span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.shot b{font-size:16px;font-variant-numeric:tabular-nums}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}.caps{font-size:12px;color:var(--blue);letter-spacing:1.5px;font-weight:bold}.summary{margin:9px 0 4px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}.hook{color:var(--blue);margin-top:6px}.num{font-size:44px;line-height:1;color:var(--blue);font-weight:bold;letter-spacing:-2px}
+.grid{display:grid;gap:11px;grid-template-columns:repeat(2,minmax(0,1fr));margin:15px 0}.wide{grid-column:1/-1}
+.row label{flex:1}.row button{white-space:nowrap}details{border-top:1px solid var(--line);margin-top:15px;padding-top:11px}summary{color:var(--blue);cursor:pointer;font-weight:600}details>div,details>p,details>label{margin-top:10px}
+.viewer{margin:12px 0;background:#17191e;display:grid;place-items:center;min-height:235px;height:min(43vh,490px);color:#c1c4cf;text-align:center;overflow:hidden;border-radius:4px}.viewer img,.viewer video{height:100%;width:100%;min-height:0;object-fit:contain;max-height:min(43vh,490px)}.viewer span{display:block;padding:18px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.actions button{flex:auto}.check{display:flex;align-items:center;gap:6px}.check input{width:auto;margin:0}audio{max-width:100%;height:35px}
+dialog{border:1px solid var(--line);border-radius:8px;width:min(580px,90vw);padding:28px}dialog::backdrop{background:#181e2c75}dialog label{margin-top:12px}#source{height:32vh}.flag{color:#9b4000}.note{padding:8px 0;line-height:1.6;overflow-wrap:anywhere}#blank{padding:12vh 15vw}#blank p{margin:16px 0}
+footer{font-size:12px;color:#606774;border-top:1px solid var(--line);justify-content:space-between}
+[hidden]{display:none!important}
+@media(max-width:950px){main{grid-template-columns:180px 1fr}section{grid-column:2}aside{grid-row:span 2}header i{display:none}}
+@media(max-width:630px){main{display:block}aside,article,section{padding:16px}aside{max-height:250px;overflow:auto}.grid{gap:8px}header{gap:7px}header select{max-width:210px}header h1{width:100%}h2{font-size:21px}}
+#identity{padding:10px 0;overflow-wrap:anywhere}#identity img{display:block;width:100%;margin:7px 0;border-radius:3px}#scores{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-size:12px;font-variant-numeric:tabular-nums;color:#596271}#scores .flag{color:#a63317;font-weight:700}
+#lora{display:block;width:100%;margin-top:4px}#strength{width:76px}.lora-options{margin-top:10px}
+</style>
+<header><h1><b>墨影流光</b><i>连载工作台</i></h1><select id="projects" aria-label="选择项目"></select><button id="new" class="primary">＋ 新建项目</button><span class="grow"></span><small id="model"></small><button id="open">项目文件夹</button></header>
+<div id="status"><span id="msg" class="grow">准备就绪</span><button hidden id="stop">完成当前项后暂停</button></div>
+<div id="blank" hidden><h2 id="intro">从一段剧情开始</h2><p>导入 UTF-8 小说、NovelForge 交接包，或粘贴梗概。本地编剧将生成可修改的分集与分镜草稿。</p><button id="start" class="primary">导入剧情</button></div>
+<main id="board" hidden>
+<aside><h3 id="epTitle"></h3><div id="episodes"></div><hr><h3 id="shTitle"></h3><div id="shots"></div></aside>
+<article>
+<div id="sourceLine" class="caps"></div>
+<div class="row"><h2 id="title" class="grow"></h2><a id="sourceLink" target="_blank">原文 ↗</a></div>
+<p id="summary" class="summary"></p><p id="hook" class="hook"></p>
+<div class="row flag" hidden id="review">前集有调整，请复核本集<button id="checked">已复核</button></div>
+<details id="ledger"><summary id="ledgerTitle">场记与线索</summary><div class="note" id="issues"></div><label>已确认的剧情、伏笔与下集衔接<textarea id="memo"></textarea></label><div id="cast" class="muted"></div></details>
+<hr>
+<div class="row"><span class="num" id="number"></span><div class="grow"><b id="sid"></b><div class="muted">两种风格共用剧情</div></div><button id="insert">＋ 补镜</button><button id="remove">移除</button></div>
+<div class="grid" id="fields">
+<label>主要人物<input id="actor" placeholder="共享参考图的角色名"></label><label>取用秒数<input id="seconds" type="number" min="1" max="4.4" step="0.1"></label>
+<label class="wide">动作与表演<textarea id="action"></textarea></label>
+<label class="wide">视频提示词 · 留空时按动作生成<textarea rows="3" id="prompt"></textarea></label>
+<label>说话人<input id="speaker" placeholder="默认为主要人物"></label>
+<label>台词与字幕<input id="dialogue" placeholder="无台词留空"></label>
+<label class="wide">道具编号或名称<input id="prop" placeholder="跨集使用同一名称，如来牌 B"></label>
+<label>起始位置<input id="before"></label><label>结束位置<input id="after"></label>
+</div>
+<div class="row"><button id="edit" class="primary">保存分镜</button><small id="dirty">已保存</small></div>
+<details><summary>本地配音 · CosyVoice2</summary><p class="muted">使用有权使用的 WAV 样音，转写需和样音逐字一致。台词角色不同于画面主角时，请按实际说话人绑定。</p>
+<div id="bound"></div><label>参考音频<input type="file" id="wav" accept=".wav"></label><label>样音原话<input id="transcript"></label><div class="actions"><button id="voice">绑定音色</button><button id="dub">配这一镜</button><button id="duball">补齐本集配音</button></div><div id="audio"></div></details>
+</article>
+<section>
+<div class="row"><h3 class="grow">样片监看</h3><button id="live">真人</button><button id="anime">动漫</button></div>
+<div class="viewer" id="viewer"></div>
+<div class="row"><b id="verdict" class="grow"></b><a id="still" target="_blank">查看参考图 ↗</a></div>
+<div class="actions"><button id="preflight">预检</button><button id="render" class="primary">生成本镜</button><button id="retake">换种重拍</button></div>
+<div id="takebar" class="row"><label>入点（秒）<input type="number" id="offset" min="0" step="0.1"></label><button id="approve">采用此镜</button></div>
+<div id="identity" hidden>
+<div class="row"><b class="grow">人脸对照</b><small id="identityResult"></small><button id="inspect">复核本镜</button></div>
+<a id="sheet" target="_blank" title="打开原图"><img id="comparison" alt="参考图与本镜取用区间的五帧对照"></a>
+<div id="scores"></div>
+<p class="muted" id="identityNote"></p>
+</div>
+<details id="photoPanel"><summary>人物定妆与单镜参考</summary>
+<label class="check"><input id="shared" type="checkbox" checked>同名角色跨集共用本风格母版</label>
+<label>参考图<input type="file" id="picture" accept=".png,.jpg,.jpeg,.webp"></label><div><button id="photo">绑定图片</button></div>
+<label>定妆描述 · 推荐英文<textarea rows="3" id="portrait" placeholder="adult herbalist, short black hair, teal jacket, antique pharmacy, warm light"></textarea></label>
+<div class="lora-options"><label>定妆 LoRA · SDXL<select id="lora"><option value="">不加载</option></select></label>
+<div class="row" id="weightRow" hidden><label>强度 <input id="strength" type="number" value="0.65" min="0" max="1" step="0.05"></label><small>仅影响定妆图</small></div>
+<p id="loraHint" class="muted"></p></div>
+<div><button id="paint">用本地 ComfyUI 出图</button></div></details>
+<hr><h3 id="total"></h3><div class="actions"><button id="castBatch">补齐本集定妆</button><button id="inspectall">复核本集人脸</button><button id="batch">生成本集 / 续跑</button><button id="compose" class="primary">合成已审全片</button></div>
+<div id="export"></div><p class="muted">仅合成当前风格已采用的镜头。未配音的台词将显示为字幕。每次重拍保留旧文件。</p>
+</section>
+</main>
+<footer><span>本地制作 · 127.0.0.1</span><span>FastH3 Omni NVFP4 20B　/　576 × 1024　/　24 fps</span></footer>
+<dialog id="create"><form id="form">
+<div class="row"><h2 class="grow">新建连载</h2><button type="button" id="close">关闭</button></div>
+<label>剧名<input id="book" maxlength="90" placeholder="未命名新作"></label>
+<label>导入 UTF-8 文本或 NovelForge JSON<input type="file" id="file" accept=".txt,.md,.json"></label>
+<label>粘贴或编辑剧情<textarea id="source" required></textarea></label>
+<label>每集章节数 · 无章节标题会按段切分<input type="number" id="count" value="2" min="1" max="20" required></label>
+<div class="actions"><button id="submit" class="primary">在本机生成分集与分镜</button></div>
+<small>原稿只读，保存副本。长篇按段处理，中断后可继续。</small>
+</form></dialog>
+<script>
+const $=id=>document.getElementById(id),show=(id,val)=>$(id).hidden=!val,txt=(id,v)=>$(id).textContent=v||'';
+const fields=['actor','speaker','seconds','dialogue','action','prompt','prop','before','after'];
+let pid='',data,ep,shot,ei=0,si=0,style='动漫',dirty=false,waiting=false,timer;
+function notice(m,error=false){txt('msg',m);$('status').classList.toggle('error',error)}
+async function api(path,payload){
+ const r=await fetch('/'+path,payload?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}:{});
+ if(!r.headers.get('content-type')?.includes('json'))throw Error('工作台请求失败 '+r.status);
+ const val=await r.json();if(!r.ok)throw Error(val.error);return val;
+}
+function url(path){return '/file/'+pid+'/'+path.split('/').map(encodeURIComponent).join('/')}
+function setDirty(v){dirty=v;txt('dirty',v?'有未保存修改':'已保存')}
+function leave(){return !dirty||confirm('分镜有未保存的修改，确认放弃修改？')}
+function option(list,cl,label,run,sub=''){
+ const b=document.createElement('button');b.className=cl;b.onclick=run;
+ if(sub){let t=document.createElement('small');t.textContent=sub;b.append(t)}
+ let v=document.createElement('span');v.textContent=label;b.append(v);$(list).append(b);return b
+}
+function drawReview(t){
+ const check=t?.inspection
+ show('identity',!!t);show('sheet',check?.sheet);$('scores').replaceChildren()
+ txt('identityResult',check?.verdict||'待复核')
+ $('identityResult').classList.toggle('flag',!!check&&check.verdict!=='未见明显偏差')
+ if(!check?.sheet){txt('identityNote','对照角色母版与已保存入点后的五帧。');return}
+ $('sheet').href=$('comparison').src=url(check.sheet)
+ const base=document.createElement('span');base.textContent='参考';$('scores').append(base)
+ check.scores.forEach((score,i)=>{
+   const el=document.createElement('span');el.textContent=score==null?'—':score.toFixed(3)
+   el.title='原片 '+(check.frames[i]/24).toFixed(2)+' 秒'
+   if(score!=null&&check.threshold!=null&&score<check.threshold)el.className='flag'
+   $('scores').append(el)
+ })
+ txt('identityNote',check.scores.every(x=>x==null)?'无法匹配唯一人脸，请点图查看。道具空镜可忽略。':
+   (style==='动漫'?'动漫分数仅供参考，请点图目检。':'余弦相似度，低于 '+check.threshold+' 时提示复核。')+' 缺失或多人帧显示为 —。')
+}
+function loraHint(){
+ const name=$('lora').value;show('weightRow',!!name)
+ txt('loraHint',name==='ykf_scene_sdxl.safetensors'?'药铺场景，触发词 sks chinese herbal medicine shop。':
+   name==='ye_xuanji_realvisxl_trial.safetensors'?'叶玄机真人试验版，触发词 yexq woman。先试单镜，保留原母版。':
+   name?'请在定妆描述中写入对应触发词。':'可选，仅用于本次手动定妆。')
+}
+async function showLoras(ref){
+ const target=style, current=shot, used=data.portrait_loras?.[ref]
+ $('lora').replaceChildren(new Option('不加载',''));$('strength').value=used?.strength??0.65;loraHint()
+ try{
+   const names=await api('loras?style='+encodeURIComponent(target))
+   if(target!==style||current!==shot)return
+   for(const name of names)$('lora').append(new Option(name,name))
+   if(used&&names.includes(used.name))$('lora').value=used.name
+   loraHint()
+ }catch(e){txt('loraHint','本机 LoRA 列表不可用，可继续普通定妆。')}
+}
+$('lora').onchange=loraHint
+function draw(){
+ show('board',!!data?.episodes.length);show('blank',!data?.episodes.length);show('open',!!pid);
+ if(!data?.episodes.length){
+    ep=shot=null;txt('intro',pid?data.title:'从一段剧情开始');txt('start',pid?'继续本地改编':'导入剧情');return
+ }
+ ei=Math.min(data.episodes.length-1,ei);ep=data.episodes[ei];si=Math.min(ep.shots.length-1,si);shot=ep.shots[si];
+ $('episodes').replaceChildren();$('shots').replaceChildren();
+ txt('epTitle','分集  /  '+data.episodes.length);
+ data.episodes.forEach((e,i)=>option('episodes','item'+(i===ei?' on':''),e.title,()=>{if(leave()){ei=i;si=0;draw()}},e.id+'　'+e.shots.length+' 镜'+(e.review?'　待复核':'')));
+ txt('shTitle','本集分镜  /  '+ep.shots.length);
+ ep.shots.forEach((s,i)=>{
+  let b=option('shots','item shot'+(i===si?' on':''),s.action,()=>{if(leave()){si=i;draw()}});
+  let num=document.createElement('b');num.textContent=String(i+1).padStart(2,'0');b.prepend(num);b.title=s.action;
+  let t=s.takes?.[style];b.append(t?.approved?'✓':t?'◐':'');
+  const result=t?.inspection?.verdict
+  if(result){b.title+=' · '+result;if(result==='疑似偏移'||result.startsWith('复核失败')){let mark=document.createElement('strong');mark.textContent='!';mark.className='flag';b.append(mark)}}
+ });
+ txt('title',ep.title);txt('summary',ep.summary);txt('hook',ep.hook);txt('sourceLine',ep.id+'　'+ep.source);$('sourceLink').href=url('source.txt');show('review',ep.review)
+ const alerts=[...data.warnings,...data.issues];txt('ledgerTitle','跨集场记　'+alerts.length+' 条提醒');
+ $('issues').replaceChildren();alerts.forEach(s=>{let p=document.createElement('p');p.textContent=s;$('issues').append(p)});
+ txt('cast',[data.anchor,...data.cast.map(c=>[c.name,c.appearance,c.clothing].filter(Boolean).join(' · '))].filter(Boolean).join(' / '));
+ $('memo').value=ep.memo||'';txt('number',String(si+1).padStart(2,'0'));txt('sid',shot.id+'  '+(shot.source||''));fields.forEach(f=>$(f).value=shot[f]??'');setDirty(false);
+ const t=shot.takes?.[style],ref=shot.refs?.[style]||data.refs?.[shot.actor]?.[style];
+ $('live').classList.toggle('selected',style==='真人');$('anime').classList.toggle('selected',style==='动漫')
+ $('viewer').replaceChildren();if(t||ref){let media=document.createElement(t?'video':'img');media.src=url(t?.path||ref);if(t){media.controls=true;media.playsInline=true;media.preload='metadata';media.onloadedmetadata=()=>media.currentTime=t.offset||0}else media.alt='参考图';$('viewer').append(media)}
+ else {let hint=document.createElement('span');hint.textContent='为这镜绑定参考图，或用下方定妆描述出图';$('viewer').append(hint)}
+ txt('verdict',t?(t.approved?'已采用':'待看片'):(ref?'参考图':'尚未定妆'));show('still',ref);if(ref)$('still').href=url(ref);show('takebar',t);show('retake',t);
+ drawReview(t);showLoras(ref);
+ $('offset').value=t?.offset||0;txt('approve',t?.approved?'撤销采用':'采用此镜');
+
+ $('photoPanel').open=!ref;$('shared').checked=!!shot.actor&&shot.actor!=='无'&&!shot.refs?.[style];
+ $('portrait').value=shot.portrait?.[style]||'';$('picture').value='';$('wav').value='';$('transcript').value='';
+ const who=shot.speaker||shot.actor;txt('bound',data.voices?.[who]?'已绑定 · '+who:'尚未绑定样音 · '+(who||'请填写说话人'));
+ $('audio').replaceChildren();if(shot.voice){const a=document.createElement('audio');a.controls=true;a.src=url(shot.voice);$('audio').append(a)}
+ const done=ep.shots.filter(s=>s.takes?.[style]?.approved).length;
+ txt('total',style+' · 已采用 '+done+' / '+ep.shots.length+' 镜');$('compose').disabled=done!==ep.shots.length;
+ $('export').replaceChildren();if(ep.exports?.[style]){let a=document.createElement('a');a.href=url(ep.exports[style]);a.target='_blank';a.textContent='打开已导出影片 ↗';$('export').append(a)}
+}
+async function refresh(){
+ const list=await api('list');txt('model','本地编剧　'+list.model);$('projects').replaceChildren(...list.projects.map(p=>new Option(p.title,p.id)));
+ if(!pid)pid=list.projects[0]?.id||'';$('projects').value=pid;
+ data=pid?await api('project?id='+pid):null;draw();
+}
+async function watch(){
+ clearTimeout(timer);
+ try{
+ const j=await api('job');show('stop',j.busy);
+ if(j.busy||waiting){notice(j.message,j.error);if(!j.busy){waiting=false;if(!dirty||!j.error)await refresh()}else waiting=true}
+ for(const el of document.querySelectorAll('main input,main textarea,main select,main button,#new,#projects')){if(j.busy){if(!el.disabled){el.disabled=true;el.dataset.locked='1'}}else if(el.dataset.locked){el.disabled=false;delete el.dataset.locked}}
+ }catch(e){notice('本机服务未连接，请重新打开工作台',true)}
+ timer=setTimeout(watch,waiting?1200:5000)
+}
+async function send(cmd,extra={}){
+ if(waiting&&cmd!=='stop')return notice('已有任务在执行，请稍后操作',true)
+ if(dirty&&!['edit','stop','open','new'].includes(cmd))return notice('请先保存分镜',true)
+ try{
+ const r=await api('command',{id:pid,episode:ep?.id,shot:shot?.id,style,cmd,...extra});
+ if(cmd==='stop'||cmd==='open')return;
+ if(cmd==='insert')si++;
+ if(cmd==='new'){pid=r.id;ei=si=0;$('create').close();await refresh()}
+ waiting=true;await watch()
+ }catch(e){notice(e.message,true);if(cmd==='new')alert(e.message)}
+}
+$('projects').onchange=()=>{if(!leave()){$('projects').value=pid;return}pid=$('projects').value;ei=si=0;refresh()}
+$('new').onclick=()=>{if(leave())$('create').showModal()};$('start').onclick=()=>pid?send('plan'):$('new').click();$('close').onclick=()=>$('create').close();
+$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{$('source').value=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());$('book').value=f.name.replace(/\.[^.]+$/,'')}catch{alert('请将小说保存为 UTF-8 后再导入')}}
+$('form').onsubmit=e=>{e.preventDefault();send('new',{title:$('book').value,text:$('source').value,filename:$('file').files[0]?.name||'剧情.txt',count:+$('count').value})};
+$('live').onclick=()=>{if(leave()){style='真人';draw()}};$('anime').onclick=()=>{if(leave()){style='动漫';draw()}};
+for(const key of [...fields,'memo'])$(key).oninput=()=>setDirty(true);
+$('edit').onclick=()=>send('edit',{fields:Object.fromEntries(fields.map(k=>[k,$(k).value])),memo:$('memo').value});
+for(const key of ['render','preflight','dub','duball','inspect','inspectall','insert','checked','open','stop','compose'])$(key).onclick=()=>send(key);
+for(const [k,question] of Object.entries({remove:'从本集移除该镜？素材文件会保留。',batch:'按顺序生成全集，已完成且输入一致的镜头会复用。现在开始？',retake:'保留原片并更换种子重拍？'}))$(k).onclick=()=>confirm(question)&&send(k);
+$('approve').onclick=()=>send('approve',{approved:!shot.takes[style].approved,offset:+$('offset').value});
+function okShared(){return !$('shared').checked||!data.refs?.[shot.actor]?.[style]||confirm('将替换本风格下该角色的共享参考图，关联镜头需要重新生成。旧文件保留。')}
+$('paint').onclick=()=>{if(okShared())send('paint',{portrait:$('portrait').value,shared:$('shared').checked,lora:$('lora').value,strength:+$('strength').value})};
+$('castBatch').onclick=()=>{if(confirm('仅补缺失参考图，按同名角色跨集复用。完成后先检查图像，再生成视频。'))send('cast')};
+for(const [cmd,k] of [['photo','picture'],['voice','wav']])$(cmd).onclick=()=>{
+ const f=$(k).files[0];if(!f)return notice('请先选择文件',true);
+ if(f.size>32*1024*1024)return notice('请选用不超过 32 MB 的文件',true);
+ if(k==='picture'&&!okShared())return;
+ if(k==='wav'&&!$('transcript').value.trim())return notice('请填写样音原话',true)
+ const reader=new FileReader();reader.onload=()=>send(cmd,{filename:f.name,content:reader.result.split(',')[1],shared:$('shared').checked,transcript:$('transcript').value});reader.readAsDataURL(f);
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+refresh().then(watch).catch(e=>notice(e.message,true))
+</script></html>
+
